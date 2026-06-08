@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+/*
+ * SKP Viewer — Global Styles
+ * Monochrome HUD aesthetic. All text uses JetBrains Mono.
+ */
+
+/* Font family override: everything is monospace */
+@theme {
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono",
+    Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+/* Reset borders to none by default */
+*,
+*::before,
+*::after {
+  border-color: theme(--color-zinc-800);
+}
+
+/* Body baseline */
+body {
+  font-family: theme(--font-mono);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Remove all rounded corners globally */
+* {
+  border-radius: 0 !important;
+}
+
+/* Canvas should fill its parent */
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Loading bar animation */
+@keyframes loading-bar {
+  0% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-loading-bar {
+  animation: loading-bar 1.5s ease-in-out infinite;
+}
+
+/* Custom scrollbar for sidebar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: theme(--color-zinc-700);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: theme(--color-zinc-600);
+}
